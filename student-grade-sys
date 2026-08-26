@@ -1,0 +1,78 @@
+students = {}
+
+def grade(x):
+    if x > 100 or x < 0:
+        return "Wrong input"
+    elif x >= 93:
+        return 'A'
+    elif x >= 80:
+        return 'B'
+    elif x >= 70:
+        return 'C'
+    elif x >= 60:
+        return 'D'
+    else:
+        return 'F'
+
+def add():
+    name = input("Enter student name: ")
+    score = float(input("Enter grade: "))
+    students[name] = score 
+    print("Student added!")
+
+def disp():
+    if not students:
+        print("No students to show")
+        return 
+    print("\nStudents:")
+    for name, score in students.items():
+        print(f"{name} - {score:.1f} - {grade(score)}")
+
+def search():
+    name = input("Enter student name: ")
+    if name in students:
+        score = students[name]
+        print(f"{name} - {score:.1f} - {grade(score)}")
+    else:
+        print("not found")
+
+def rem():
+    name = input("Enter student name: ")
+    if name in students:
+        del students[name]
+        print("Student removed!")
+    else:
+        print("not found")
+
+def stats():
+    if not students:
+        print("No data available.")
+        return
+    scores = list(students.values())
+    print(f"Minimum: {min(scores):.1f}")
+    print(f"Maximum: {max(scores):.1f}")
+    print(f"Average: {sum(scores)/len(scores):.1f}")
+
+choice = 's'
+while choice != '6':
+    print("\n1. Add Student")
+    print("2. Display Students")
+    print("3. Search Student")
+    print("4. Remove Student")
+    print("5. Statistics")
+    print("6. Exit")
+    
+    choice = input("Choose an option: ")
+    
+    if choice == '1':
+        add()
+    elif choice == '2':
+        disp()
+    elif choice == '3':
+        search()
+    elif choice == '4':
+        rem()
+    elif choice == '5':
+        stats()
+    elif choice == '6':
+        print("Goodbye!")
